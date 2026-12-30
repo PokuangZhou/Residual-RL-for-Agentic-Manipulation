@@ -1,0 +1,7 @@
+# created by setup.sh
+.venv/
+thirdparty/
+__pycache__/
+*.egg-info/
+*.mp4
+MUJOCO_LOG.TXT

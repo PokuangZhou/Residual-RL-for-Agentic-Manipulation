@@ -1,0 +1,378 @@
+<!-- Unitree R1D with two Dex3-1 hands: joints, masses and meshes from Unitree's r1d_description and dex3_1_description
+     (https://github.com/unitreerobotics/unitree_ros, commit 743b282fe037feace1e4a4b7e3439fbbdb16c4b6, BSD 3-Clause, see LICENSE).
+     Added: position servos, contact settings, fingertip pads and tool sites. Fixed: wheels, casters, first lift stage and head. -->
+<mujoco model="r1d_dex3">
+  <compiler angle="radian" meshdir="meshes" autolimits="true" />
+  <asset>
+    <mesh name="r1d_base_link" file="base_link.STL" maxhullvert="48" />
+    <mesh name="r1d_Left_Wheel_link" file="Left_Wheel_link.STL" maxhullvert="48" />
+    <mesh name="r1d_Right_Wheel_link" file="Right_Wheel_link.STL" maxhullvert="48" />
+    <mesh name="r1d_lift_mount_link" file="lift_mount_link.STL" maxhullvert="48" />
+    <mesh name="r1d_lift_stage1_link" file="lift_stage1_link.STL" maxhullvert="48" />
+    <mesh name="r1d_lift_stage2_link" file="lift_stage2_link.STL" maxhullvert="48" />
+    <mesh name="r1d_front_left_caster_Yaw_link" file="front_left_caster_Yaw_link.STL" maxhullvert="48" />
+    <mesh name="r1d_front_left_caster_Roll_link" file="front_left_caster_Roll_link.STL" maxhullvert="48" />
+    <mesh name="r1d_front_right_caster_Yaw_link" file="front_right_caster_Yaw_link.STL" maxhullvert="48" />
+    <mesh name="r1d_front_right_caster_Roll_link" file="front_right_caster_Roll_link.STL" maxhullvert="48" />
+    <mesh name="r1d_rear_left_caster_Yaw_link" file="rear_left_caster_Yaw_link.STL" maxhullvert="48" />
+    <mesh name="r1d_rear_left_caster_Roll_link" file="rear_left_caster_Roll_link.STL" maxhullvert="48" />
+    <mesh name="r1d_rear_right_caster_Yaw_link" file="rear_right_caster_Yaw_link.STL" maxhullvert="48" />
+    <mesh name="r1d_rear_right_caster_Roll_link" file="rear_right_caster_Roll_link.STL" maxhullvert="48" />
+    <mesh name="r1d_pelvis_link" file="pelvis_link.STL" maxhullvert="48" />
+    <mesh name="r1d_waist_yaw_link" file="waist_yaw_link.STL" maxhullvert="48" />
+    <mesh name="r1d_left_shoulder_pitch_Link" file="left_shoulder_pitch_Link.STL" maxhullvert="48" />
+    <mesh name="r1d_left_shoulder_roll_link" file="left_shoulder_roll_link.STL" maxhullvert="48" />
+    <mesh name="r1d_left_shoulder_yaw_link" file="left_shoulder_yaw_link.STL" maxhullvert="48" />
+    <mesh name="r1d_left_elbow_link" file="left_elbow_link.STL" maxhullvert="48" />
+    <mesh name="r1d_left_wrist_roll_link" file="left_wrist_roll_link.STL" maxhullvert="48" />
+    <mesh name="r1d_left_wrist_pitch_link" file="left_wrist_pitch_link.STL" maxhullvert="48" />
+    <mesh name="r1d_left_wrist_yaw_link" file="left_wrist_yaw_link.STL" maxhullvert="48" />
+    <mesh name="r1d_right_shoulder_pitch_Link" file="right_shoulder_pitch_Link.STL" maxhullvert="48" />
+    <mesh name="r1d_right_shoulder_roll_link" file="right_shoulder_roll_link.STL" maxhullvert="48" />
+    <mesh name="r1d_right_shoulder_yaw_link" file="right_shoulder_yaw_link.STL" maxhullvert="48" />
+    <mesh name="r1d_right_elbow_link" file="right_elbow_link.STL" maxhullvert="48" />
+    <mesh name="r1d_right_wrist_roll_link" file="right_wrist_roll_link.STL" maxhullvert="48" />
+    <mesh name="r1d_right_wrist_pitch_link" file="right_wrist_pitch_link.STL" maxhullvert="48" />
+    <mesh name="r1d_right_wrist_yaw_link" file="right_wrist_yaw_link.STL" maxhullvert="48" />
+    <mesh name="r1d_head_pitch_Link" file="head_pitch_Link.STL" maxhullvert="48" />
+    <mesh name="r1d_head_yaw_Link" file="head_yaw_Link.STL" maxhullvert="48" />
+    <mesh name="dex3_right_hand_palm_link" file="right_hand_palm_link.STL" maxhullvert="64" />
+    <mesh name="dex3_right_hand_thumb_0_link" file="right_hand_thumb_0_link.STL" maxhullvert="64" />
+    <mesh name="dex3_right_hand_thumb_1_link" file="right_hand_thumb_1_link.STL" maxhullvert="64" />
+    <mesh name="dex3_right_hand_thumb_2_link" file="right_hand_thumb_2_link.STL" maxhullvert="64" />
+    <mesh name="dex3_right_hand_middle_0_link" file="right_hand_middle_0_link.STL" maxhullvert="64" />
+    <mesh name="dex3_right_hand_middle_1_link" file="right_hand_middle_1_link.STL" maxhullvert="64" />
+    <mesh name="dex3_right_hand_index_0_link" file="right_hand_index_0_link.STL" maxhullvert="64" />
+    <mesh name="dex3_right_hand_index_1_link" file="right_hand_index_1_link.STL" maxhullvert="64" />
+    <mesh name="dex3_left_hand_palm_link" file="left_hand_palm_link.STL" maxhullvert="64" />
+    <mesh name="dex3_left_hand_thumb_0_link" file="left_hand_thumb_0_link.STL" maxhullvert="64" />
+    <mesh name="dex3_left_hand_thumb_1_link" file="left_hand_thumb_1_link.STL" maxhullvert="64" />
+    <mesh name="dex3_left_hand_thumb_2_link" file="left_hand_thumb_2_link.STL" maxhullvert="64" />
+    <mesh name="dex3_left_hand_middle_0_link" file="left_hand_middle_0_link.STL" maxhullvert="64" />
+    <mesh name="dex3_left_hand_middle_1_link" file="left_hand_middle_1_link.STL" maxhullvert="64" />
+    <mesh name="dex3_left_hand_index_0_link" file="left_hand_index_0_link.STL" maxhullvert="64" />
+    <mesh name="dex3_left_hand_index_1_link" file="left_hand_index_1_link.STL" maxhullvert="64" />
+  </asset>
+  <worldbody>
+    <body name="r1d_base" pos="0.17078 0 -0.595">
+      <body name="base_link">
+        <inertial pos="-0.036099 -0.001092 -0.032797" quat="0.00258226 0.709021 -0.00225176 0.705179" mass="11.1" diaginertia="0.600234 0.347978 0.288395" />
+        <geom type="mesh" rgba="0.3098 0.3098 0.3098 1" mesh="r1d_base_link" name="r1d_base_link_base_link" contype="0" conaffinity="0" group="2" />
+        <body name="Left_Wheel_link" pos="-0.037284 0.1968 -0.0925" quat="1 0 0 0">
+          <inertial pos="0 0.0002 0" quat="0.707107 0 0 0.707107" mass="0.3443" diaginertia="0.000840947 0.000458179 0.000458179" />
+          <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r1d_Left_Wheel_link" name="r1d_Left_Wheel_link_Left_Wheel_link" contype="0" conaffinity="0" group="2" />
+        </body>
+        <body name="Right_Wheel_link" pos="-0.037284 -0.1968 -0.0925" quat="1 0 0 0">
+          <inertial pos="0 -0.0002 0" quat="0.707107 0 0 0.707107" mass="0.3443" diaginertia="0.000840947 0.000458179 0.000458179" />
+          <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r1d_Right_Wheel_link" name="r1d_Right_Wheel_link_Right_Wheel_link" contype="0" conaffinity="0" group="2" />
+        </body>
+        <body name="lift_mount_link" pos="-0.13328 0 0.3288">
+          <inertial pos="0.0089 0.0001 -0.0769" quat="0.998879 0.000428399 -0.0473319 -0.00101912" mass="7.8424" diaginertia="0.403558 0.396408 0.0296643" />
+          <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="r1d_lift_mount_link" name="r1d_lift_mount_link_lift_mount_link" contype="0" conaffinity="0" group="2" />
+          <body name="lift_stage1_link" pos="0.0523 0 0.4427" quat="1 0 0 0">
+            <inertial pos="-0.0258 -0.0001 -0.043" quat="0.999854 -0.000207976 0.0171051 0.000515322" mass="3.7976" diaginertia="0.156201 0.150355 0.0111638" />
+            <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="r1d_lift_stage1_link" name="r1d_lift_stage1_link_lift_stage1_link" contype="0" conaffinity="0" group="2" />
+            <body name="lift_stage2_link" pos="0.1402 0 -0.2115" gravcomp="1">
+              <inertial pos="-0.105 0 -0.0074" quat="0.000247334 0.776935 -0.000498533 0.629581" mass="0.7701" diaginertia="0.00328653 0.00289103 0.00193195" />
+              <joint name="joint1" pos="0 0 0" axis="0 0 1" type="slide" range="0.07751 0.35751" damping="20.0" armature="200.0" />
+              <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="r1d_lift_stage2_link" name="r1d_lift_stage2_link_lift_stage2_link" group="0" contype="1" conaffinity="62" condim="3" friction="0.75 0.005 0.0001" />
+              <body name="pelvis_link" gravcomp="1">
+                <inertial pos="0 0 -0.0190819" quat="0.5 0.5 -0.5 0.5" mass="0.443405" diaginertia="0.00142699 0.00073466 0.00073466" />
+                <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="r1d_pelvis_link" name="r1d_pelvis_link_pelvis_link" group="0" contype="1" conaffinity="62" condim="3" friction="0.75 0.005 0.0001" />
+                <body name="waist_yaw_link" gravcomp="1">
+                  <inertial pos="-0.000648 -5.2e-05 0.144497" quat="0.999887 -0.0030653 -0.0143494 -0.00317387" mass="6.0242" diaginertia="0.0609794 0.0506456 0.024571" />
+                  <joint name="joint2" pos="0 0 0" axis="0 0 1" range="-0.7 0.7" damping="0.8" armature="0.01" />
+                  <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_waist_yaw_link" name="r1d_waist_yaw_link_waist_yaw_link" group="0" contype="1" conaffinity="62" condim="3" friction="0.75 0.005 0.0001" />
+                  <body name="right_shoulder_pitch_Link" pos="0 -0.085688 0.19749" quat="0.99144 -0.130561 0 0" gravcomp="1">
+                    <inertial pos="0.00294386 -0.0447687 -0.0228687" quat="0.933514 -0.315801 -0.107611 -0.131308" mass="0.83795" diaginertia="0.000664554 0.000644431 0.000530845" />
+                    <joint name="joint3" pos="0 0 0" axis="0 1 0" range="-3.1416 2.0944" damping="0.8" armature="0.01" />
+                    <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_right_shoulder_pitch_Link" name="r1d_right_shoulder_pitch_Link_right_shoulder_pitch_Link" group="0" contype="8" conaffinity="3" condim="3" friction="0.75 0.005 0.0001" />
+                    <body name="right_shoulder_roll_link" pos="0.03445 -0.047132 -0.025693" quat="0.99144 0.130561 0 0" gravcomp="1">
+                      <inertial pos="-0.037828 -0.003967 -0.066496" quat="0.699252 -0.0976966 -0.0676661 0.704928" mass="0.740212" diaginertia="0.00108994 0.000995148 0.000547915" />
+                      <joint name="joint4" pos="0 0 0" axis="1 0 0" range="-2.47849 0.2268" damping="0.8" armature="0.01" />
+                      <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_right_shoulder_roll_link" name="r1d_right_shoulder_roll_link_right_shoulder_roll_link" group="0" contype="8" conaffinity="3" condim="3" friction="0.75 0.005 0.0001" />
+                      <body name="right_shoulder_yaw_link" pos="-0.03445 -0.0043 -0.10835" gravcomp="1">
+                        <inertial pos="0.013143 0.004355 -0.072948" quat="0.944453 0.083861 -0.114993 -0.29623" mass="0.738441" diaginertia="0.000862551 0.000851784 0.000435665" />
+                        <joint name="joint5" pos="0 0 0" axis="0 0 1" range="-1.9199 1.9199" damping="0.8" armature="0.01" />
+                        <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_right_shoulder_yaw_link" name="r1d_right_shoulder_yaw_link_right_shoulder_yaw_link" group="0" contype="8" conaffinity="3" condim="3" friction="0.75 0.005 0.0001" />
+                        <body name="right_elbow_link" pos="0.016191 -0.026461 -0.082858" gravcomp="1">
+                          <inertial pos="0.072371 0.024612 -0.011566" quat="0.338595 0.4407 0.585258 0.590432" mass="0.759419" diaginertia="0.000969031 0.000938046 0.000470923" />
+                          <joint name="joint6" pos="0 0 0" axis="0 1 0" range="-0.97564 2.1852" damping="0.8" armature="0.01" />
+                          <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_right_elbow_link" name="r1d_right_elbow_link_right_elbow_link" group="0" contype="8" conaffinity="3" condim="3" friction="0.75 0.005 0.0001" />
+                          <body name="right_wrist_roll_link" pos="0.11218 0.03002 -0.011702" gravcomp="1">
+                            <inertial pos="0.0418 0.0057 0.0003" quat="-0.0240923 0.695306 -0.0266573 0.717815" mass="0.3697" diaginertia="0.000363616 0.000351159 0.000265696" />
+                            <joint name="joint7" pos="0 0 0" axis="1 0 0" range="-1.9199 1.9199" damping="0.8" armature="0.01" />
+                            <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_right_wrist_roll_link" name="r1d_right_wrist_roll_link_right_wrist_roll_link" group="0" contype="8" conaffinity="3" condim="3" friction="0.75 0.005 0.0001" />
+                            <body name="right_wrist_pitch_link" pos="0.1057 0.028757 -0.0037491" gravcomp="1">
+                              <inertial pos="0.0078 -0.0273 0.0012" quat="0.452183 0.534469 -0.477333 0.531062" mass="0.1066" diaginertia="6.90144e-05 5.93607e-05 5.4541e-05" />
+                              <joint name="joint8" pos="0 0 0" axis="0 1 0" range="-0.5236 0.5326" damping="0.8" armature="0.01" />
+                              <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_right_wrist_pitch_link" name="r1d_right_wrist_pitch_link_right_wrist_pitch_link" group="0" contype="8" conaffinity="3" condim="3" friction="0.75 0.005 0.0001" />
+                              <body name="hand" pos="0.009848 -0.031494 -0.017245" gravcomp="1">
+                                <inertial pos="0.0016 0.0163 0.0249" quat="0.997384 0.0648512 0.0318441 -0.00211358" mass="0.1091" diaginertia="0.000120854 9.20657e-05 7.1204e-05" />
+                                <joint name="joint9" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" damping="0.8" armature="0.01" />
+                                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_right_wrist_yaw_link" name="r1d_right_wrist_yaw_link_right_wrist_yaw_link" group="0" contype="8" conaffinity="3" condim="3" friction="0.75 0.005 0.0001" />
+                                <body name="palm" gravcomp="1" pos="0.0485 0.003 0.02">
+                                  <inertial pos="0.06214634836 0.00050869656 -0.00058171093" mass="0.37283854" fullinertia="0.00027535181027 0.00053951827219 0.00039623390907 1.59551946e-05 -0.0000024216189 4.2279435e-07" />
+                                  <body name="palm_link" gravcomp="1">
+                                    <inertial pos="0.0621463 0.000508697 -0.000581711" quat="0.519466 0.51008 0.479375 0.490075" mass="0.372839" diaginertia="0.000540479 0.000396282 0.000274343" />
+                                    <geom name="palm_link" type="mesh" mesh="dex3_right_hand_palm_link" rgba="0.22 0.22 0.24 1" group="0" contype="4" conaffinity="3" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                    <body name="thumb_0_link" pos="0.0255 0 0" gravcomp="1">
+                                      <inertial pos="-0.000884246 0.00863407 0.000944293" quat="0.643965 0.462991 -0.398986 0.460173" mass="0.0862366" diaginertia="1.6546e-05 1.60058e-05 1.43741e-05" />
+                                      <joint name="thumb_0_joint" pos="0 0 0" axis="0 1 0" range="-1.0472 1.0472" damping="0.05" armature="0.005" />
+                                      <geom name="thumb_0_link" type="mesh" mesh="dex3_right_hand_thumb_0_link" rgba="0.22 0.22 0.24 1" group="0" contype="4" conaffinity="3" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                      <body name="thumb_1_link" pos="-0.0025 0.0193 0" gravcomp="1">
+                                        <inertial pos="-0.000827888 0.0354744 -0.0003809" quat="0.705471 0.685598 -0.0956069 0.15207" mass="0.0588507" diaginertia="1.28514e-05 1.22902e-05 5.9666e-06" />
+                                        <joint name="thumb_1_joint" pos="0 0 0" axis="0 0 1" range="-1.0472 0.610865" damping="0.05" armature="0.005" />
+                                        <geom name="thumb_1_link" type="mesh" mesh="dex3_right_hand_thumb_1_link" rgba="0.22 0.22 0.24 1" group="0" contype="4" conaffinity="3" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                        <body name="thumb_2_link" pos="0 0.0458 0" gravcomp="1">
+                                          <inertial pos="-0.00171735 0.0262819 0.000107789" quat="0.710977 0.703174 0.00766553 0.00017564" mass="0.0203063" diaginertia="4.61314e-06 3.86645e-06 1.53495e-06" />
+                                          <joint name="thumb_2_joint" pos="0 0 0" axis="0 0 1" range="-1.74533 0" damping="0.05" armature="0.005" />
+                                          <geom name="thumb_2_link" type="mesh" mesh="dex3_right_hand_thumb_2_link" rgba="0.22 0.22 0.24 1" group="0" contype="4" conaffinity="3" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                          <geom name="thumb_pad" type="sphere" size="0.0025" pos="0.000781831 0.0468404 -0.00525133" rgba="0.55 0.55 0.58 1" group="0" contype="4" conaffinity="3" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                          <geom name="thumb_pad_1" type="sphere" size="0.0025" pos="-0.00123338 0.0489947 -0.00579743" rgba="0.55 0.55 0.58 1" group="0" contype="4" conaffinity="3" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                          <geom name="thumb_pad_2" type="sphere" size="0.0025" pos="0.00279704 0.0446862 -0.00470524" rgba="0.55 0.55 0.58 1" group="0" contype="4" conaffinity="3" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                          <geom name="thumb_pad_3" type="sphere" size="0.0025" pos="0.00146338 0.0481411 -0.0026353" rgba="0.55 0.55 0.58 1" group="0" contype="4" conaffinity="3" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                          <geom name="thumb_pad_4" type="sphere" size="0.0025" pos="0.000100284 0.0455397 -0.00786737" rgba="0.55 0.55 0.58 1" group="0" contype="4" conaffinity="3" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                        </body>
+                                      </body>
+                                    </body>
+                                    <body name="middle_0_link" pos="0.0777 -0.0016 -0.0285" gravcomp="1">
+                                      <inertial pos="0.0354744 -0.000827888 0.0003809" quat="0.606373 0.417187 0.552395 0.391313" mass="0.0588507" diaginertia="1.28514e-05 1.22902e-05 5.9666e-06" />
+                                      <joint name="middle_0_joint" pos="0 0 0" axis="0 0 1" range="0 1.5708" damping="0.05" armature="0.005" />
+                                      <geom name="middle_0_link" type="mesh" mesh="dex3_right_hand_middle_0_link" rgba="0.22 0.22 0.24 1" group="0" contype="4" conaffinity="3" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                      <body name="middle_1_link" pos="0.0458 0 0" gravcomp="1">
+                                        <inertial pos="0.0262819 -0.00171735 -0.000107789" quat="0.502861 0.502639 0.491799 0.502612" mass="0.0203063" diaginertia="4.61314e-06 3.86645e-06 1.53495e-06" />
+                                        <joint name="middle_1_joint" pos="0 0 0" axis="0 0 1" range="0 1.74533" damping="0.05" armature="0.005" />
+                                        <geom name="middle_1_link" type="mesh" mesh="dex3_right_hand_middle_1_link" rgba="0.22 0.22 0.24 1" group="0" contype="4" conaffinity="3" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                      </body>
+                                    </body>
+                                    <body name="index_0_link" pos="0.0777 -0.0016 0.0285" gravcomp="1">
+                                      <inertial pos="0.0354744 -0.000827888 0.0003809" quat="0.606373 0.417187 0.552395 0.391313" mass="0.0588507" diaginertia="1.28514e-05 1.22902e-05 5.9666e-06" />
+                                      <joint name="index_0_joint" pos="0 0 0" axis="0 0 1" range="0 1.5708" damping="0.05" armature="0.005" />
+                                      <geom name="index_0_link" type="mesh" mesh="dex3_right_hand_index_0_link" rgba="0.22 0.22 0.24 1" group="0" contype="4" conaffinity="3" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                      <body name="index_1_link" pos="0.0458 0 0" gravcomp="1">
+                                        <inertial pos="0.0262819 -0.00171735 -0.000107789" quat="0.502861 0.502639 0.491799 0.502612" mass="0.0203063" diaginertia="4.61314e-06 3.86645e-06 1.53495e-06" />
+                                        <joint name="index_1_joint" pos="0 0 0" axis="0 0 1" range="0 1.74533" damping="0.05" armature="0.005" />
+                                        <geom name="index_1_link" type="mesh" mesh="dex3_right_hand_index_1_link" rgba="0.22 0.22 0.24 1" group="0" contype="4" conaffinity="3" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                        <geom name="index_pad" type="sphere" size="0.0025" pos="0.0479432 0.000808772 -0.0011003" rgba="0.55 0.55 0.58 1" group="0" contype="4" conaffinity="3" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                        <geom name="index_pad_1" type="sphere" size="0.0025" pos="0.0501699 -0.00120136 -0.00106277" rgba="0.55 0.55 0.58 1" group="0" contype="4" conaffinity="3" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                        <geom name="index_pad_2" type="sphere" size="0.0025" pos="0.0457166 0.00281891 -0.00113783" rgba="0.55 0.55 0.58 1" group="0" contype="4" conaffinity="3" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                        <geom name="index_pad_3" type="sphere" size="0.0025" pos="0.0479083 0.000714087 -0.00409861" rgba="0.55 0.55 0.58 1" group="0" contype="4" conaffinity="3" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                        <geom name="index_pad_4" type="sphere" size="0.0025" pos="0.0479782 0.000903457 0.001898" rgba="0.55 0.55 0.58 1" group="0" contype="4" conaffinity="3" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                      </body>
+                                    </body>
+                                  </body>
+                                  <site name="tcp" pos="0.08647 0.07835 0.02733" quat="-0.389547579 0.575700917 0.402881483 0.595405449" size="0.002" group="4" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="left_shoulder_pitch_Link" pos="0 0.085688 0.19749" quat="0.99144 0.130561 0 0" gravcomp="1">
+                    <inertial pos="0.00294386 0.0447687 -0.0228687" quat="0.933514 0.315801 -0.107611 0.131308" mass="0.83795" diaginertia="0.000664554 0.000644431 0.000530845" />
+                    <joint name="l_joint3" pos="0 0 0" axis="0 1 0" range="-3.1416 2.0944" damping="0.8" armature="0.01" />
+                    <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_left_shoulder_pitch_Link" name="r1d_left_shoulder_pitch_Link_left_shoulder_pitch_Link" group="0" contype="16" conaffinity="15" condim="3" friction="0.75 0.005 0.0001" />
+                    <body name="left_shoulder_roll_link" pos="0.03445 0.047132 -0.025693" quat="0.99144 -0.130561 0 0" gravcomp="1">
+                      <inertial pos="-0.037828 0.003967 -0.066496" quat="0.704928 -0.0676661 -0.0976966 0.699252" mass="0.740212" diaginertia="0.00108994 0.000995148 0.000547915" />
+                      <joint name="l_joint4" pos="0 0 0" axis="1 0 0" range="-0.22689 2.4784" damping="0.8" armature="0.01" />
+                      <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_left_shoulder_roll_link" name="r1d_left_shoulder_roll_link_left_shoulder_roll_link" group="0" contype="16" conaffinity="15" condim="3" friction="0.75 0.005 0.0001" />
+                      <body name="left_shoulder_yaw_link" pos="-0.03445 0.0043 -0.10835" gravcomp="1">
+                        <inertial pos="0.013143 -0.004355 -0.072948" quat="0.944453 -0.083861 -0.114993 0.29623" mass="0.738441" diaginertia="0.000862551 0.000851784 0.000435665" />
+                        <joint name="l_joint5" pos="0 0 0" axis="0 0 1" range="-1.9199 1.9199" damping="0.8" armature="0.01" />
+                        <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_left_shoulder_yaw_link" name="r1d_left_shoulder_yaw_link_left_shoulder_yaw_link" group="0" contype="16" conaffinity="15" condim="3" friction="0.75 0.005 0.0001" />
+                        <body name="left_elbow_link" pos="0.016191 0.026461 -0.082858" gravcomp="1">
+                          <inertial pos="0.072371 -0.024612 -0.011566" quat="0.590432 0.585258 0.4407 0.338595" mass="0.759419" diaginertia="0.000969031 0.000938046 0.000470923" />
+                          <joint name="l_joint6" pos="0 0 0" axis="0 1 0" range="-0.97564 2.1852" damping="0.8" armature="0.01" />
+                          <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_left_elbow_link" name="r1d_left_elbow_link_left_elbow_link" group="0" contype="16" conaffinity="15" condim="3" friction="0.75 0.005 0.0001" />
+                          <body name="left_wrist_roll_link" pos="0.11218 -0.03002 -0.011702" gravcomp="1">
+                            <inertial pos="0.0418 -0.0057 0.0003" quat="0.0240923 0.695306 0.0266573 0.717815" mass="0.3697" diaginertia="0.000363616 0.000351159 0.000265696" />
+                            <joint name="l_joint7" pos="0 0 0" axis="1 0 0" range="-1.9199 1.9199" damping="0.8" armature="0.01" />
+                            <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_left_wrist_roll_link" name="r1d_left_wrist_roll_link_left_wrist_roll_link" group="0" contype="16" conaffinity="15" condim="3" friction="0.75 0.005 0.0001" />
+                            <body name="left_wrist_pitch_link" pos="0.1057 -0.028757 -0.0037491" gravcomp="1">
+                              <inertial pos="0.0078 0.0273 0.0012" quat="0.534469 0.452183 -0.531062 0.477333" mass="0.1066" diaginertia="6.90144e-05 5.93607e-05 5.4541e-05" />
+                              <joint name="l_joint8" pos="0 0 0" axis="0 1 0" range="-0.5236 0.5236" damping="0.8" armature="0.01" />
+                              <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_left_wrist_pitch_link" name="r1d_left_wrist_pitch_link_left_wrist_pitch_link" group="0" contype="16" conaffinity="15" condim="3" friction="0.75 0.005 0.0001" />
+                              <body name="l_hand" pos="0.009848 0.031494 -0.017245" gravcomp="1">
+                                <inertial pos="0.0016 -0.0163 0.0249" quat="0.997384 -0.0648512 0.0318441 0.00211358" mass="0.1091" diaginertia="0.000120854 9.20657e-05 7.1204e-05" />
+                                <joint name="l_joint9" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" damping="0.8" armature="0.01" />
+                                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_left_wrist_yaw_link" name="r1d_left_wrist_yaw_link_left_wrist_yaw_link" group="0" contype="16" conaffinity="15" condim="3" friction="0.75 0.005 0.0001" />
+                                <body name="l_palm" gravcomp="1" pos="0.0485 -0.003 0.02">
+                                  <inertial pos="0.06214634836 -0.00050869656 -0.00058171093" mass="0.37283854" fullinertia="0.00027535181027 0.00053951827219 0.00039623390907 -1.59551946e-05 -0.0000024216189 -4.2279435e-07" />
+                                  <body name="l_palm_link" gravcomp="1">
+                                    <inertial pos="0.0621463 -0.000508697 -0.000581711" quat="0.490075 0.479375 0.51008 0.519466" mass="0.372839" diaginertia="0.000540479 0.000396282 0.000274343" />
+                                    <geom name="l_palm_link" type="mesh" mesh="dex3_left_hand_palm_link" rgba="0.22 0.22 0.24 1" group="0" contype="32" conaffinity="15" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                    <body name="l_thumb_0_link" pos="0.0255 0 0" gravcomp="1">
+                                      <inertial pos="-0.000884246 -0.00863407 0.000944293" quat="0.462991 0.643965 -0.460173 0.398986" mass="0.0862366" diaginertia="1.6546e-05 1.60058e-05 1.43741e-05" />
+                                      <joint name="l_thumb_0_joint" pos="0 0 0" axis="0 1 0" range="-1.0472 1.0472" damping="0.05" armature="0.005" />
+                                      <geom name="l_thumb_0_link" type="mesh" mesh="dex3_left_hand_thumb_0_link" rgba="0.22 0.22 0.24 1" group="0" contype="32" conaffinity="15" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                      <body name="l_thumb_1_link" pos="-0.0025 -0.0193 0" gravcomp="1">
+                                        <inertial pos="-0.000827888 -0.0354744 -0.0003809" quat="0.685598 0.705471 -0.15207 0.0956069" mass="0.0588507" diaginertia="1.28514e-05 1.22902e-05 5.9666e-06" />
+                                        <joint name="l_thumb_1_joint" pos="0 0 0" axis="0 0 1" range="-0.610865 1.0472" damping="0.05" armature="0.005" />
+                                        <geom name="l_thumb_1_link" type="mesh" mesh="dex3_left_hand_thumb_1_link" rgba="0.22 0.22 0.24 1" group="0" contype="32" conaffinity="15" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                        <body name="l_thumb_2_link" pos="0 -0.0458 0" gravcomp="1">
+                                          <inertial pos="-0.00171735 -0.0262819 0.000107789" quat="0.703174 0.710977 -0.00017564 -0.00766553" mass="0.0203063" diaginertia="4.61314e-06 3.86645e-06 1.53495e-06" />
+                                          <joint name="l_thumb_2_joint" pos="0 0 0" axis="0 0 1" range="0 1.74533" damping="0.05" armature="0.005" />
+                                          <geom name="l_thumb_2_link" type="mesh" mesh="dex3_left_hand_thumb_2_link" rgba="0.22 0.22 0.24 1" group="0" contype="32" conaffinity="15" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                          <geom name="l_thumb_pad" type="sphere" size="0.0025" pos="0.000781831 -0.0468434 -0.00515433" rgba="0.55 0.55 0.58 1" group="0" contype="32" conaffinity="15" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                          <geom name="l_thumb_pad_1" type="sphere" size="0.0025" pos="-0.00123338 -0.0489977 -0.00570043" rgba="0.55 0.55 0.58 1" group="0" contype="32" conaffinity="15" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                          <geom name="l_thumb_pad_2" type="sphere" size="0.0025" pos="0.00279704 -0.0446892 -0.00460824" rgba="0.55 0.55 0.58 1" group="0" contype="32" conaffinity="15" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                          <geom name="l_thumb_pad_3" type="sphere" size="0.0025" pos="0.000100284 -0.0455427 -0.00777037" rgba="0.55 0.55 0.58 1" group="0" contype="32" conaffinity="15" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                          <geom name="l_thumb_pad_4" type="sphere" size="0.0025" pos="0.00146338 -0.0481441 -0.0025383" rgba="0.55 0.55 0.58 1" group="0" contype="32" conaffinity="15" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                        </body>
+                                      </body>
+                                    </body>
+                                    <body name="l_middle_0_link" pos="0.0777 0.0016 -0.0285" gravcomp="1">
+                                      <inertial pos="0.0354744 0.000827888 0.0003809" quat="0.391313 0.552395 0.417187 0.606373" mass="0.0588507" diaginertia="1.28514e-05 1.22902e-05 5.9666e-06" />
+                                      <joint name="l_middle_0_joint" pos="0 0 0" axis="0 0 1" range="-1.5708 0" damping="0.05" armature="0.005" />
+                                      <geom name="l_middle_0_link" type="mesh" mesh="dex3_left_hand_middle_0_link" rgba="0.22 0.22 0.24 1" group="0" contype="32" conaffinity="15" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                      <body name="l_middle_1_link" pos="0.0458 0 0" gravcomp="1">
+                                        <inertial pos="0.0262819 0.00171735 -0.000107789" quat="0.502612 0.491799 0.502639 0.502861" mass="0.0203063" diaginertia="4.61314e-06 3.86645e-06 1.53495e-06" />
+                                        <joint name="l_middle_1_joint" pos="0 0 0" axis="0 0 1" range="-1.74533 0" damping="0.05" armature="0.005" />
+                                        <geom name="l_middle_1_link" type="mesh" mesh="dex3_left_hand_middle_1_link" rgba="0.22 0.22 0.24 1" group="0" contype="32" conaffinity="15" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                      </body>
+                                    </body>
+                                    <body name="l_index_0_link" pos="0.0777 0.0016 0.0285" gravcomp="1">
+                                      <inertial pos="0.0354744 0.000827888 0.0003809" quat="0.391313 0.552395 0.417187 0.606373" mass="0.0588507" diaginertia="1.28514e-05 1.22902e-05 5.9666e-06" />
+                                      <joint name="l_index_0_joint" pos="0 0 0" axis="0 0 1" range="-1.5708 0" damping="0.05" armature="0.005" />
+                                      <geom name="l_index_0_link" type="mesh" mesh="dex3_left_hand_index_0_link" rgba="0.22 0.22 0.24 1" group="0" contype="32" conaffinity="15" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                      <body name="l_index_1_link" pos="0.0458 0 0" gravcomp="1">
+                                        <inertial pos="0.0262819 0.00171735 -0.000107789" quat="0.502612 0.491799 0.502639 0.502861" mass="0.0203063" diaginertia="4.61314e-06 3.86645e-06 1.53495e-06" />
+                                        <joint name="l_index_1_joint" pos="0 0 0" axis="0 0 1" range="-1.74533 0" damping="0.05" armature="0.005" />
+                                        <geom name="l_index_1_link" type="mesh" mesh="dex3_left_hand_index_1_link" rgba="0.22 0.22 0.24 1" group="0" contype="32" conaffinity="15" condim="4" priority="2" friction="2.0 0.005 0.0001" solref="0.005 1" solimp="0.95 0.99 0.0005 0.5 2" />
+                                        <geom name="l_index_pad" type="sphere" size="0.0025" pos="0.0479432 -0.000808772 -0.0012003" rgba="0.55 0.55 0.58 1" group="0" contype="32" conaffinity="15" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                        <geom name="l_index_pad_1" type="sphere" size="0.0025" pos="0.0501699 0.00120136 -0.00116277" rgba="0.55 0.55 0.58 1" group="0" contype="32" conaffinity="15" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                        <geom name="l_index_pad_2" type="sphere" size="0.0025" pos="0.0457166 -0.00281891 -0.00123783" rgba="0.55 0.55 0.58 1" group="0" contype="32" conaffinity="15" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                        <geom name="l_index_pad_3" type="sphere" size="0.0025" pos="0.0479782 -0.000903457 0.001798" rgba="0.55 0.55 0.58 1" group="0" contype="32" conaffinity="15" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                        <geom name="l_index_pad_4" type="sphere" size="0.0025" pos="0.0479083 -0.000714087 -0.00419861" rgba="0.55 0.55 0.58 1" group="0" contype="32" conaffinity="15" condim="4" priority="3" friction="2 0.005 0.0001" solref="0.005 1" solimp="0.995 0.999 0.0005 0.5 2" />
+                                      </body>
+                                    </body>
+                                  </body>
+                                  <site name="l_tcp" pos="0.08647 -0.07835 0.02733" quat="0.595405449 0.402881483 0.575700917 -0.389547579" size="0.002" group="4" />
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                  <body name="head_pitch_Link" pos="-0.006 0.03155 0.255" quat="0.962425198 0 0.271546937 0" gravcomp="1">
+                    <inertial pos="-6.956e-05 -0.0307797 0.0805859" quat="0.999952 0.00642081 -0.00613861 -0.00401818" mass="0.503913" diaginertia="0.00096003 0.000913512 0.000453408" />
+                    <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_head_pitch_Link" name="r1d_head_pitch_Link_head_pitch_Link" group="0" contype="1" conaffinity="62" condim="3" friction="0.75 0.005 0.0001" />
+                    <body name="head_yaw_Link" pos="0.0010126 -0.03155 0.1165" quat="1 0 0 0" gravcomp="1">
+                      <inertial pos="0.0221166 -4.725e-05 0.00199411" quat="0.00116008 0.901357 0.00238347 0.433068" mass="0.714322" diaginertia="0.00205103 0.00202452 0.00144527" />
+                      <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r1d_head_yaw_Link" name="r1d_head_yaw_Link_head_yaw_Link" group="0" contype="1" conaffinity="62" condim="3" friction="0.75 0.005 0.0001" />
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="front_left_caster_Yaw_link" pos="0.17272 0.13024 -0.0847" quat="1 0 0 0">
+          <inertial pos="-2.7863e-05 0.012495 -0.034582" quat="0.970982 0.239146 0.0016751 0.000189069" mass="0.071573" diaginertia="3.37892e-05 2.21907e-05 2.01382e-05" />
+          <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r1d_front_left_caster_Yaw_link" name="r1d_front_left_caster_Yaw_link_front_left_caster_Yaw_link" contype="0" conaffinity="0" group="2" />
+          <body name="front_left_caster_Roll_link" pos="0 0.013758 -0.0378" quat="1 0 0 0">
+            <inertial pos="-2.7826e-05 0.0015889 -0.0030649" quat="0.957197 0.289431 -0.00166217 -0.000275922" mass="0.071562" diaginertia="3.37882e-05 2.2189e-05 2.01368e-05" />
+            <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r1d_front_left_caster_Roll_link" name="r1d_front_left_caster_Roll_link_front_left_caster_Roll_link" contype="0" conaffinity="0" group="2" />
+          </body>
+        </body>
+        <body name="front_right_caster_Yaw_link" pos="0.17272 -0.13024 -0.0847" quat="1 0 0 0">
+          <inertial pos="2.7863e-05 -0.012495 -0.034582" quat="0.970982 -0.239146 -0.0016751 0.000189069" mass="0.071573" diaginertia="3.37892e-05 2.21907e-05 2.01382e-05" />
+          <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r1d_front_right_caster_Yaw_link" name="r1d_front_right_caster_Yaw_link_front_right_caster_Yaw_link" contype="0" conaffinity="0" group="2" />
+          <body name="front_right_caster_Roll_link" pos="0 -0.013758 -0.0378" quat="1 0 0 0">
+            <inertial pos="-2.7826e-05 0.0015889 -0.0030649" quat="0.957197 0.289431 -0.00166217 -0.000275922" mass="0.071562" diaginertia="3.37882e-05 2.2189e-05 2.01368e-05" />
+            <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r1d_front_right_caster_Roll_link" name="r1d_front_right_caster_Roll_link_front_right_caster_Roll_link" contype="0" conaffinity="0" group="2" />
+          </body>
+        </body>
+        <body name="rear_left_caster_Yaw_link" pos="-0.24953 0.1495 -0.0847" quat="1 0 0 0">
+          <inertial pos="-0.012495 -2.7863e-05 -0.034582" quat="0.686454 0.167917 0.170286 0.686722" mass="0.071573" diaginertia="3.37892e-05 2.21907e-05 2.01382e-05" />
+          <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r1d_rear_left_caster_Yaw_link" name="r1d_rear_left_caster_Yaw_link_rear_left_caster_Yaw_link" contype="0" conaffinity="0" group="2" />
+          <body name="rear_left_caster_Roll_link" pos="-0.013758 0 -0.0378" quat="1 0 0 0">
+            <inertial pos="-0.0033503 2.7694e-05 0.00075141" quat="0.470223 0.526549 0.527902 0.472183" mass="0.07152" diaginertia="3.37782e-05 2.21776e-05 2.01323e-05" />
+            <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r1d_rear_left_caster_Roll_link" name="r1d_rear_left_caster_Roll_link_rear_left_caster_Roll_link" contype="0" conaffinity="0" group="2" />
+          </body>
+        </body>
+        <body name="rear_right_caster_Yaw_link" pos="-0.24953 -0.1495 -0.0847" quat="1 0 0 0">
+          <inertial pos="-0.012495 -2.7863e-05 -0.034582" quat="0.686454 0.167917 0.170286 0.686722" mass="0.071573" diaginertia="3.37892e-05 2.21907e-05 2.01382e-05" />
+          <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r1d_rear_right_caster_Yaw_link" name="r1d_rear_right_caster_Yaw_link_rear_right_caster_Yaw_link" contype="0" conaffinity="0" group="2" />
+          <body name="rear_right_caster_Roll_link" pos="-0.013758 0 -0.0378" quat="1 0 0 0">
+            <inertial pos="0.0018364 2.7794e-05 -0.0029187" quat="0.667977 -0.233828 -0.231497 0.667488" mass="0.071552" diaginertia="3.37862e-05 2.21872e-05 2.01356e-05" />
+            <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r1d_rear_right_caster_Roll_link" name="r1d_rear_right_caster_Roll_link_rear_right_caster_Roll_link" contype="0" conaffinity="0" group="2" />
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <general name="actuator1" joint="joint1" gainprm="195228.3" biasprm="0 -195228.3 -13015.2197" forcerange="-3000.0 3000.0" ctrlrange="0.07751 0.35751" biastype="affine" />
+    <general name="actuator2" joint="joint2" gainprm="298.1" biasprm="0 -298.1 -29.8056" forcerange="-60.0 60.0" ctrlrange="-0.7 0.7" biastype="affine" />
+    <general name="actuator3" joint="joint3" gainprm="49.959" biasprm="0 -49.959 -4.9959" forcerange="-60.0 60.0" ctrlrange="-3.1416 2.0944" biastype="affine" />
+    <general name="actuator4" joint="joint4" gainprm="49.768" biasprm="0 -49.768 -4.9768" forcerange="-60.0 60.0" ctrlrange="-2.47849 0.2268" biastype="affine" />
+    <general name="actuator5" joint="joint5" gainprm="29.188" biasprm="0 -29.188 -2.9188" forcerange="-33.0 33.0" ctrlrange="-1.9199 1.9199" biastype="affine" />
+    <general name="actuator6" joint="joint6" gainprm="29.066" biasprm="0 -29.066 -2.9066" forcerange="-33.0 33.0" ctrlrange="-0.97564 2.1852" biastype="affine" />
+    <general name="actuator7" joint="joint7" gainprm="6.238" biasprm="0 -6.238 -0.6238" forcerange="-33.0 33.0" ctrlrange="-1.9199 1.9199" biastype="affine" />
+    <general name="actuator8" joint="joint8" gainprm="4.516" biasprm="0 -4.516 -0.4516" forcerange="-10.0 10.0" ctrlrange="-0.5236 0.5326" biastype="affine" />
+    <general name="actuator9" joint="joint9" gainprm="6.389" biasprm="0 -6.389 -0.6389" forcerange="-10.0 10.0" ctrlrange="-1.5708 1.5708" biastype="affine" />
+    <general name="hand_act1" joint="thumb_0_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-2.45 2.45" ctrlrange="-1.0472 1.0472" biastype="affine" />
+    <general name="hand_act2" joint="thumb_1_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-1.4 1.4" ctrlrange="-1.0472 0.610865" biastype="affine" />
+    <general name="hand_act3" joint="thumb_2_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-1.4 1.4" ctrlrange="-1.74533 0" biastype="affine" />
+    <general name="hand_act4" joint="index_0_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-1.4 1.4" ctrlrange="0 1.5708" biastype="affine" />
+    <general name="hand_act5" joint="index_1_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-1.4 1.4" ctrlrange="0 1.74533" biastype="affine" />
+    <general name="hand_act6" joint="middle_0_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-1.4 1.4" ctrlrange="0 1.5708" biastype="affine" />
+    <general name="hand_act7" joint="middle_1_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-1.4 1.4" ctrlrange="0 1.74533" biastype="affine" />
+    <general name="l_actuator3" joint="l_joint3" gainprm="49.959" biasprm="0 -49.959 -4.9959" forcerange="-60.0 60.0" ctrlrange="-3.1416 2.0944" biastype="affine" />
+    <general name="l_actuator4" joint="l_joint4" gainprm="49.768" biasprm="0 -49.768 -4.9768" forcerange="-60.0 60.0" ctrlrange="-0.22689 2.4784" biastype="affine" />
+    <general name="l_actuator5" joint="l_joint5" gainprm="29.188" biasprm="0 -29.188 -2.9188" forcerange="-33.0 33.0" ctrlrange="-1.9199 1.9199" biastype="affine" />
+    <general name="l_actuator6" joint="l_joint6" gainprm="29.066" biasprm="0 -29.066 -2.9066" forcerange="-33.0 33.0" ctrlrange="-0.97564 2.1852" biastype="affine" />
+    <general name="l_actuator7" joint="l_joint7" gainprm="6.238" biasprm="0 -6.238 -0.6238" forcerange="-33.0 33.0" ctrlrange="-1.9199 1.9199" biastype="affine" />
+    <general name="l_actuator8" joint="l_joint8" gainprm="4.516" biasprm="0 -4.516 -0.4516" forcerange="-10.0 10.0" ctrlrange="-0.5236 0.5236" biastype="affine" />
+    <general name="l_actuator9" joint="l_joint9" gainprm="6.389" biasprm="0 -6.389 -0.6389" forcerange="-10.0 10.0" ctrlrange="-1.5708 1.5708" biastype="affine" />
+    <general name="l_hand_act1" joint="l_thumb_0_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-2.45 2.45" ctrlrange="-1.0472 1.0472" biastype="affine" />
+    <general name="l_hand_act2" joint="l_thumb_1_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-1.4 1.4" ctrlrange="-0.610865 1.0472" biastype="affine" />
+    <general name="l_hand_act3" joint="l_thumb_2_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-1.4 1.4" ctrlrange="0 1.74533" biastype="affine" />
+    <general name="l_hand_act4" joint="l_index_0_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-1.4 1.4" ctrlrange="-1.5708 0" biastype="affine" />
+    <general name="l_hand_act5" joint="l_index_1_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-1.4 1.4" ctrlrange="-1.74533 0" biastype="affine" />
+    <general name="l_hand_act6" joint="l_middle_0_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-1.4 1.4" ctrlrange="-1.5708 0" biastype="affine" />
+    <general name="l_hand_act7" joint="l_middle_1_joint" gainprm="10.0" biasprm="0 -10.0 -0.22" forcerange="-1.4 1.4" ctrlrange="-1.74533 0" biastype="affine" />
+  </actuator>
+  <contact>
+    <exclude body1="waist_yaw_link" body2="right_shoulder_pitch_Link" />
+    <exclude body1="waist_yaw_link" body2="right_shoulder_roll_link" />
+    <exclude body1="waist_yaw_link" body2="left_shoulder_pitch_Link" />
+    <exclude body1="waist_yaw_link" body2="left_shoulder_roll_link" />
+    <pair geom1="thumb_1_link" geom2="index_0_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_1_link" geom2="index_1_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_1_link" geom2="middle_0_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_1_link" geom2="middle_1_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_1_link" geom2="index_pad" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_2_link" geom2="index_0_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_2_link" geom2="index_1_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_2_link" geom2="middle_0_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_2_link" geom2="middle_1_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_2_link" geom2="index_pad" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_pad" geom2="index_0_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_pad" geom2="index_1_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_pad" geom2="middle_0_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_pad" geom2="middle_1_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="thumb_pad" geom2="index_pad" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_1_link" geom2="l_index_0_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_1_link" geom2="l_index_1_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_1_link" geom2="l_middle_0_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_1_link" geom2="l_middle_1_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_1_link" geom2="l_index_pad" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_2_link" geom2="l_index_0_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_2_link" geom2="l_index_1_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_2_link" geom2="l_middle_0_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_2_link" geom2="l_middle_1_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_2_link" geom2="l_index_pad" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_pad" geom2="l_index_0_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_pad" geom2="l_index_1_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_pad" geom2="l_middle_0_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_pad" geom2="l_middle_1_link" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+    <pair geom1="l_thumb_pad" geom2="l_index_pad" condim="3" friction="0.5 0.5 0.005 0.0001 0.0001" />
+  </contact>
+</mujoco>
